@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 1100px; margin: 40px auto; display: flex; gap: 50px; background: white; padding: 40px; border-radius: 40px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px;">
+        <img src="{{ url_for('static', filename='uploads/' + art.image_path) }}" style="width: 100%; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    </div>
+    <div style="flex: 1; min-width: 300px;">
+        <h1>{{ art.title }}</h1>
+        <p>Автор: <a href="/profile/{{ art.user_id }}" style="color: var(--dark); text-decoration: underline;"><b>{{ art.username }}</b></a></p>
+        <p style="font-size: 1.1rem; line-height: 1.6; color: #555; margin: 20px 0;">{{ art.description or "Автор оставил эту работу без описания..." }}</p>
+        
+        <div style="margin: 20px 0; display: flex; gap: 10px; align-items: center;">
+            <form action="/artwork/{{ art.id }}/like" method="post">
+                <button type="submit" class="btn-pastel" style="background: #ccb5b4;">Я бы повесил это у себя! ({{ likes_count }})</button>
+            </form>
+            
+            {% if session.user_id == art.user_id %}
+            <form action="/artwork/{{ art.id }}/delete" method="post" onsubmit="return confirm('Удалить навсегда?');">
+                <button type="submit" class="btn-pastel" style="background: #d65a4e; color: white;">Удалить</button>
+            </form>
+            {% endif %}
+        </div>
+
+        <div style="background: #fdfaf6; padding: 25px; border-radius: 20px; margin-top: 30px; border: 1px solid #eee;">
+            <h3>Тайное впечатление</h3>
+            <p style="font-size: 0.9rem; color: #888;">Что вы чувствуете? Другой ценитель узнает об этом анонимно.</p>
+            <form action="/artwork/{{ art.id }}/exchange" method="post" style="display: flex; gap: 10px; margin-top: 15px;">
+                <select name="feeling" class="btn-pastel" style="background: white; border: 1px solid #ddd;">
+                    <option>Тепло</option>
+                    <option>Меланхолия</option>
+                    <option>Восторг</option>
+                    <option>Тревога</option>
+                    <option>Освобождение</option>
+                </select>
+                <button type="submit" class="btn-pastel">Обменяться</button>
+            </form>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <h3>Отзывы ценителей</h3>
+            {% if session.user_id %}
+            <form action="/artwork/{{ art.id }}/comment" method="post" style="margin-bottom: 25px;">
+                <textarea name="content" placeholder="Напишите ваш отзыв..." required 
+                          style="width: 100%; padding: 15px; border-radius: 15px; border: 1px solid #ddd; margin-bottom: 10px; font-family: inherit;"></textarea>
+                <button type="submit" class="btn-pastel">Отправить</button>
+            </form>
+            {% endif %}
+
+            <div class="comments-list">
+                {% for comm in comments %}
+                <div style="padding: 15px 0; border-bottom: 1px solid #eee;">
+                    <b style="color: var(--dark);">{{ comm.username }}</b>
+                    <p style="margin: 5px 0 0 0; color: #666;">{{ comm.content }}</p>
+                </div>
+                {% else %}
+                <p style="color: #999;">Здесь пока нет отзывов. Будьте первым!</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 100px auto; background: white; padding: 30px; border-radius: 15px;">
+    <h2 style="text-align: center;">Стать художником</h2>
+    <form method="post">
+        <input type="text" name="username" placeholder="Придумайте логин" required style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd;">
+        <input type="password" name="password" placeholder="Придумайте пароль" required style="width: 100%; padding: 10px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #ddd;">
+        <button type="submit" class="btn-pastel" style="width: 100%;">Зарегистрироваться</button>
+    </form>
+</div>
+{% endblock %}

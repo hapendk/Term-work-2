@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-header" style="text-align: center; padding: 60px 20px; background: rgba(255,255,255,0.3);">
+    <div style="margin-bottom: 20px;">
+        <img src="https://i.pinimg.com/736x/b6/b6/f3/b6b6f34f50e7dadc334b5d5393b7edb6.jpg" class="pfp" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    </div>
+    <h1 style="font-family: 'Merriweather', serif;">{{ user.username }}</h1>
+    <p style="color: #666; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">{{ user.bio }}</p>
+    
+    {% if session.user_id == user.id %}
+    <div style="margin-top: 20px;">
+        <a href="/profile/edit" class="btn-pastel" style="font-size: 0.8rem;">Редактировать профиль</a>
+    </div>
+    {% endif %}
+</div>
+
+<h2 style="text-align: center; margin-top: 50px; font-family: 'Merriweather', serif;">Коллекция работ</h2>
+<div class="main-grid" style="padding: 20px 5%;"> 
+    {% for item in artworks %}
+    <div class="mini-card"> 
+        <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}">
+        <div class="mini-info">
+            <h4>{{ item.title }}</h4>
+            <a href="/artwork/{{ item.id }}">Открыть</a>
+        </div>
+    </div>
+    {% else %}
+    <p style="text-align: center; width: 100%; grid-column: 1/-1; color: #999;">Тут пока пусто...</p>
+    {% endfor %}
+</div>
+{% endblock %}

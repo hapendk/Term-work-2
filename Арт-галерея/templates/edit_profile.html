@@ -1,0 +1,14 @@
+    {% extends "base.html" %}
+{% block content %}
+<div style="max-width: 500px; margin: 60px auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+    <h2 style="text-align: center; margin-bottom: 30px;">О себе</h2>
+    <form method="post">
+        <label style="display: block; margin-bottom: 10px; color: #666;">Расскажите о своем творческом пути:</label>
+        <textarea name="bio" rows="6" style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid #ddd; font-family: inherit; margin-bottom: 20px;">{{ profile.bio }}</textarea>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-pastel" style="flex: 2;">Сохранить изменения</button>
+            <a href="/profile/{{ session.user_id }}" class="btn-pastel" style="flex: 1; text-align: center; background: #eee;">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

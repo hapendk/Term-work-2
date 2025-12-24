@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="padding: 40px 0; background: rgba(255,255,255,0.2);">
+    <h2 style="text-align: center; font-family: 'Merriweather', serif; font-weight: 300; font-size: 2.1rem;">Пространство, где чувства обретают форму</h2>
+    <div class="gallery-wrapper">
+        {% for item in latest %}
+        <div class="art-card carousel-item">
+            <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}">
+            <div class="card-info">
+                <h3>{{ item.title }}</h3>
+                <p>от {{ item.username }}</p>
+                <a href="/artwork/{{ item.id }}" class="btn-pastel">Посмотреть</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<hr style="border: 0; height: 2px; background: linear-gradient(to right, transparent, #000, transparent); margin: 50px 0;">
+
+<div style="padding: 0 5%;">
+    <h2 style="text-align: center; font-family: 'Merriweather', serif; font-weight: 300; font-size: 2.1rem;">Вся экспозиция</h2>
+    <div class="main-grid">
+        {% for item in artworks %}
+        <div class="mini-card">
+            <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}">
+            <div class="mini-info">
+                <h4>{{ item.title }}</h4>
+                <a href="/artwork/{{ item.id }}">Детали</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<hr style="border: 0; height: 2px; background: linear-gradient(to right, transparent, #000, transparent); margin: 50px 0;">
+<div style="padding-bottom: 30px;">
+    <h2 style="text-align: center; font-family: 'Montserrat', serif; font-weight: 900; font-size: 1.2rem;">Делитесь своими чувствами</h2>
+</div>
+
+{% endblock %}

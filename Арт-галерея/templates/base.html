@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>La Mémoire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo" style="color: #471c1c; font-weight: 900; font-size: 1.8rem; text-decoration: none;">La Mémoire</a>
+        <div>
+            {% if session.user_id %}
+                <a href="/upload" class="btn-pastel">Создать</a>
+                <a href="/profile/{{ session.user_id }}" class="btn-pastel">Мой профиль</a>
+                <a href="/logout" class="btn-pastel">Выйти</a>
+            {% else %}
+                <a href="/login" class="btn-pastel">Вход</a>
+                <a href="/register" class="btn-pastel">Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

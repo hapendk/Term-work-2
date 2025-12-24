@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+    <h2 style="color: var(--dark); text-align: center;">Добавить новую работу</h2>
+    
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Название картины *</label>
+            <input type="text" name="title" required placeholder="Напр: Улыбка" 
+                   style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Описание (твои мысли о работе)</label>
+            <textarea name="description" rows="5" 
+                      style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display: block; margin-bottom: 5px;">Выберите изображение *</label>
+            <input type="file" name="image" accept="image/*" required 
+                   style="width: 100%; padding: 10px; background: var(--green); border-radius: 5px;">
+        </div>
+
+        <button type="submit" class="btn-pastel" style="width: 100%; font-weight: bold; padding: 15px;">
+            Опубликовать в галерее
+        </button>
+    </form>
+    
+    <p style="font-size: 0.8rem; color: #888; margin-top: 15px; text-align: center;">
+        * Обязательные поля. Ваша картина будет доступна всем участникам.
+    </p>
+</div>
+{% endblock %}
